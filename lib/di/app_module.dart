@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 import 'package:get_it/get_it.dart';
-import 'package:shop_flutter_app/di/api_module.dart';
 import 'package:shop_flutter_app/di/firebase_module.dart';
 import 'package:shop_flutter_app/di/storage_module.dart';
 import 'package:shop_flutter_app/di/logging_module.dart';
@@ -22,7 +21,6 @@ Future<void> registerApp() async {
       await registerStorage();
       await registerNetwork();
 
-      registerApi();
       registerRepositories();
 
       runApp(const ShopApp());

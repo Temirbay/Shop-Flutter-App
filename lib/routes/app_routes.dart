@@ -13,7 +13,8 @@ class AppRouter extends RootStackRouter {
 
   @override
   List<AutoRoute> get routes => [
-    AutoRoute(page: HomeRoute.page, path: '/'),
+    AutoRoute(page: MainRoute.page, path: '/'),
+    AutoRoute(page: HomeRoute.page),
     AutoRoute(page: ProductRoute.page),
     AutoRoute(page: LoginRoute.page),
     AutoRoute(page: ErrorRoute.page),

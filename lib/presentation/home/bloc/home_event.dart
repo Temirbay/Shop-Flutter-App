@@ -8,5 +8,3 @@ final class GetHomeProductsEvent extends HomeEvent {
 
   GetHomeProductsEvent(this.refresh, this.completer);
 }
-
-final class SignOutEvent extends HomeEvent {}

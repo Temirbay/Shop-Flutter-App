@@ -22,7 +22,7 @@ class ProductAdapter extends TypeAdapter<Product> {
       fields[2] as String?,
       fields[3] as int?,
       fields[4] as String?,
-      fields[5] as ProductCategory,
+      fields[5] as int,
       (fields[6] as List?)?.cast<String>(),
       fields[7] as DateTime,
       fields[8] as DateTime,
@@ -44,7 +44,7 @@ class ProductAdapter extends TypeAdapter<Product> {
       ..writeByte(4)
       ..write(obj.description)
       ..writeByte(5)
-      ..write(obj.category)
+      ..write(obj.categoryId)
       ..writeByte(6)
       ..write(obj.images)
       ..writeByte(7)
@@ -74,7 +74,7 @@ Product _$ProductFromJson(Map<String, dynamic> json) => Product(
       json['slug'] as String?,
       (json['price'] as num?)?.toInt(),
       json['description'] as String?,
-      ProductCategory.fromJson(json['category'] as Map<String, dynamic>),
+      (json['categoryId'] as num).toInt(),
       (json['images'] as List<dynamic>?)?.map((e) => e as String).toList(),
       Product._dateTimeFromJson(json['creationAt'] as String),
       Product._dateTimeFromJson(json['updatedAt'] as String),
@@ -86,7 +86,7 @@ Map<String, dynamic> _$ProductToJson(Product instance) => <String, dynamic>{
       'slug': instance.slug,
       'price': instance.price,
       'description': instance.description,
-      'category': instance.category,
+      'categoryId': instance.categoryId,
       'images': instance.images,
       'creationAt': Product._dateTimeToJson(instance.creationAt),
       'updatedAt': Product._dateTimeToJson(instance.updatedAt),

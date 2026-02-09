@@ -29,8 +29,8 @@ class Product {
   final String? description;
 
   @HiveField(5)
-  @JsonKey(name: 'category')
-  final ProductCategory category;
+  @JsonKey(name: 'categoryId')
+  final int categoryId;
 
   @HiveField(6)
   @JsonKey(name: 'images')
@@ -59,17 +59,17 @@ class Product {
   factory Product.fromJson(Map<String, dynamic> json) =>
       _$ProductFromJson(json);
 
-  const Product(
-    this.id,
-    this.title,
-    this.slug,
-    this.price,
-    this.description,
-    this.category,
-    this.images,
-    this.creationAt,
-    this.updatedAt,
-  );
-
   Map<String, dynamic> toJson() => _$ProductToJson(this);
+
+  const Product(
+      this.id,
+      this.title,
+      this.slug,
+      this.price,
+      this.description,
+      this.categoryId,
+      this.images,
+      this.creationAt,
+      this.updatedAt,
+      );
 }

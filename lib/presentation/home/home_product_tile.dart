@@ -16,14 +16,7 @@ class HomeProductTile extends StatelessWidget {
         padding: EdgeInsets.only(left: 8),
         child: Row(
           children: [
-            product.images?.first != null
-                ? Image.network(
-                    product.images!.first,
-                    width: 80,
-                    height: 80,
-                    fit: BoxFit.fill,
-                  )
-                : Icon(Icons.error),
+            _productImage(product.images?.first),
             Padding(
               padding: EdgeInsets.only(left: 16),
               child: Column(
@@ -47,6 +40,31 @@ class HomeProductTile extends StatelessWidget {
       onTap: () {
         AutoRouter.of(context).push(ProductRoute(name: product.title));
       },
+    );
+  }
+
+  Widget _productImage(String? url) {
+    return url != null
+        ? Image.network(
+            url,
+            width: 80,
+            height: 80,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, st) {
+              return _productImagePlaceholder();
+            },
+          )
+        : _productImagePlaceholder();
+  }
+
+  Widget _productImagePlaceholder() {
+    return Center(
+      child: Container(
+        color: Colors.white70,
+        width: 80,
+        height: 80,
+        child: Icon(Icons.shopping_cart),
+      ),
     );
   }
 }

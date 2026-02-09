@@ -8,24 +8,25 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i6;
-import 'package:flutter/material.dart' as _i7;
+import 'package:auto_route/auto_route.dart' as _i7;
+import 'package:flutter/material.dart' as _i8;
 import 'package:shop_flutter_app/presentation/auth/login/login_screen.dart'
     as _i3;
 import 'package:shop_flutter_app/presentation/auth/register/register_screen.dart'
-    as _i5;
+    as _i6;
 import 'package:shop_flutter_app/presentation/error/error_screen.dart' as _i1;
 import 'package:shop_flutter_app/presentation/home/home_screen.dart' as _i2;
+import 'package:shop_flutter_app/presentation/main/main_screen.dart' as _i4;
 import 'package:shop_flutter_app/presentation/product/product_screen.dart'
-    as _i4;
+    as _i5;
 
 /// generated route for
 /// [_i1.ErrorScreen]
-class ErrorRoute extends _i6.PageRouteInfo<ErrorRouteArgs> {
+class ErrorRoute extends _i7.PageRouteInfo<ErrorRouteArgs> {
   ErrorRoute({
-    _i7.Key? key,
+    _i8.Key? key,
     required Object? exception,
-    List<_i6.PageRouteInfo>? children,
+    List<_i7.PageRouteInfo>? children,
   }) : super(
           ErrorRoute.name,
           args: ErrorRouteArgs(
@@ -37,7 +38,7 @@ class ErrorRoute extends _i6.PageRouteInfo<ErrorRouteArgs> {
 
   static const String name = 'ErrorRoute';
 
-  static _i6.PageInfo page = _i6.PageInfo(
+  static _i7.PageInfo page = _i7.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ErrorRouteArgs>();
@@ -55,7 +56,7 @@ class ErrorRouteArgs {
     required this.exception,
   });
 
-  final _i7.Key? key;
+  final _i8.Key? key;
 
   final Object? exception;
 
@@ -67,8 +68,8 @@ class ErrorRouteArgs {
 
 /// generated route for
 /// [_i2.HomeScreen]
-class HomeRoute extends _i6.PageRouteInfo<void> {
-  const HomeRoute({List<_i6.PageRouteInfo>? children})
+class HomeRoute extends _i7.PageRouteInfo<void> {
+  const HomeRoute({List<_i7.PageRouteInfo>? children})
       : super(
           HomeRoute.name,
           initialChildren: children,
@@ -76,7 +77,7 @@ class HomeRoute extends _i6.PageRouteInfo<void> {
 
   static const String name = 'HomeRoute';
 
-  static _i6.PageInfo page = _i6.PageInfo(
+  static _i7.PageInfo page = _i7.PageInfo(
     name,
     builder: (data) {
       return const _i2.HomeScreen();
@@ -86,11 +87,11 @@ class HomeRoute extends _i6.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.LoginScreen]
-class LoginRoute extends _i6.PageRouteInfo<LoginRouteArgs> {
+class LoginRoute extends _i7.PageRouteInfo<LoginRouteArgs> {
   LoginRoute({
-    _i7.Key? key,
+    _i8.Key? key,
     void Function(bool)? onResult,
-    List<_i6.PageRouteInfo>? children,
+    List<_i7.PageRouteInfo>? children,
   }) : super(
           LoginRoute.name,
           args: LoginRouteArgs(
@@ -102,7 +103,7 @@ class LoginRoute extends _i6.PageRouteInfo<LoginRouteArgs> {
 
   static const String name = 'LoginRoute';
 
-  static _i6.PageInfo page = _i6.PageInfo(
+  static _i7.PageInfo page = _i7.PageInfo(
     name,
     builder: (data) {
       final args =
@@ -121,7 +122,7 @@ class LoginRouteArgs {
     this.onResult,
   });
 
-  final _i7.Key? key;
+  final _i8.Key? key;
 
   final void Function(bool)? onResult;
 
@@ -132,12 +133,31 @@ class LoginRouteArgs {
 }
 
 /// generated route for
-/// [_i4.ProductScreen]
-class ProductRoute extends _i6.PageRouteInfo<ProductRouteArgs> {
+/// [_i4.MainScreen]
+class MainRoute extends _i7.PageRouteInfo<void> {
+  const MainRoute({List<_i7.PageRouteInfo>? children})
+      : super(
+          MainRoute.name,
+          initialChildren: children,
+        );
+
+  static const String name = 'MainRoute';
+
+  static _i7.PageInfo page = _i7.PageInfo(
+    name,
+    builder: (data) {
+      return const _i4.MainScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [_i5.ProductScreen]
+class ProductRoute extends _i7.PageRouteInfo<ProductRouteArgs> {
   ProductRoute({
-    _i7.Key? key,
+    _i8.Key? key,
     required String? name,
-    List<_i6.PageRouteInfo>? children,
+    List<_i7.PageRouteInfo>? children,
   }) : super(
           ProductRoute.name,
           args: ProductRouteArgs(
@@ -149,11 +169,11 @@ class ProductRoute extends _i6.PageRouteInfo<ProductRouteArgs> {
 
   static const String name = 'ProductRoute';
 
-  static _i6.PageInfo page = _i6.PageInfo(
+  static _i7.PageInfo page = _i7.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ProductRouteArgs>();
-      return _i4.ProductScreen(
+      return _i5.ProductScreen(
         key: args.key,
         name: args.name,
       );
@@ -167,7 +187,7 @@ class ProductRouteArgs {
     required this.name,
   });
 
-  final _i7.Key? key;
+  final _i8.Key? key;
 
   final String? name;
 
@@ -178,9 +198,9 @@ class ProductRouteArgs {
 }
 
 /// generated route for
-/// [_i5.RegisterScreen]
-class RegisterRoute extends _i6.PageRouteInfo<void> {
-  const RegisterRoute({List<_i6.PageRouteInfo>? children})
+/// [_i6.RegisterScreen]
+class RegisterRoute extends _i7.PageRouteInfo<void> {
+  const RegisterRoute({List<_i7.PageRouteInfo>? children})
       : super(
           RegisterRoute.name,
           initialChildren: children,
@@ -188,10 +208,10 @@ class RegisterRoute extends _i6.PageRouteInfo<void> {
 
   static const String name = 'RegisterRoute';
 
-  static _i6.PageInfo page = _i6.PageInfo(
+  static _i7.PageInfo page = _i7.PageInfo(
     name,
     builder: (data) {
-      return const _i5.RegisterScreen();
+      return const _i6.RegisterScreen();
     },
   );
 }

@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shop_flutter_app/core/base_state.dart';
 import 'package:shop_flutter_app/domain/product/repository/auth_repository.dart';
 import 'package:shop_flutter_app/routes/app_routes.gr.dart';
 
@@ -25,16 +26,18 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: BlocBuilder<LoginBloc, LoginState>(
+      body: BlocConsumer<LoginBloc, BaseState>(
         bloc: bloc,
-        builder: (context, state) {
+        listener: (context, state) {
           if (state is SignInSuccessState) {
             AutoRouter.of(context).push(HomeRoute());
             widget.onResult?.call(true);
           }
-          if (state is LoginErrorState) {
+          if (state is BaseErrorState) {
             AutoRouter.of(context).push(ErrorRoute(exception: state.exception));
           }
+        },
+        builder: (context, state) {
           return Center(
             child: Column(
               mainAxisSize: MainAxisSize.min,
